@@ -5,8 +5,6 @@
 [ext_resource type="Material" uid="uid://b4b2uerwc5m6r" path="res://Mods/StreamWorld/island/island_proto_material.tres" id="2_f4sgu"]
 [ext_resource type="Script" uid="uid://b7aevdpql8uyu" path="res://Mods/StreamWorld/helper/window_tools.gd" id="2_tpcd6"]
 [ext_resource type="LabelSettings" uid="uid://bqrpchqvvlv7f" path="res://Mods/StreamWorld/helper/marker_display_name_labelsettings.tres" id="3_dd1gk"]
-[ext_resource type="PackedScene" uid="uid://dfsxj60t0lqms" path="res://Mods/StreamWorld/island/island.tscn" id="5_48irk"]
-[ext_resource type="PackedScene" uid="uid://8mu48tfq0esn" path="res://Mods/StreamWorld/StreamerCar/streamer_car.tscn" id="7_7ugjq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_shy1m"]
 
@@ -285,11 +283,6 @@ one_shot = true
 [node name="TimerSaveDrawing" type="Timer" parent="." unique_id=1905665446]
 wait_time = 5.0
 one_shot = true
-
-[node name="island" parent="." unique_id=591689908 instance=ExtResource("5_48irk")]
-
-[node name="StreamerCar" parent="." unique_id=1329945654 instance=ExtResource("7_7ugjq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -627.0626, -11.598275, 188.9491)
 
 [connection signal="drawing_enabled" from="." to="WorldRoot/Capture" method="_on_game_world_drawing_enabled"]
 [connection signal="erase_marker_permissions_requested" from="." to="WorldRoot/Capture" method="_on_game_world_erase_marker_permissions_requested"]

@@ -49,7 +49,6 @@ var player_position: Vector3 = Vector3.ZERO
 var player_rotation: float = 0.0
 var mod_ids: Array[String] = []
 var revoked_marker_ids: Dictionary[String, String] = {}
-var car: StreamerCar
 
 
 @onready var world_root: Node3D = $WorldRoot
@@ -259,9 +258,6 @@ func create_input_event_key(phys_keycode: Key) -> InputEventKey:
 
 
 func is_driving() -> bool:
-	if car:
-		if car.player_in_car:
-			return true
 	return false
 
 
@@ -295,12 +291,7 @@ func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("left", "right", "fwd", "back")
 	
 	if is_driving():
-		var car_dir: Vector3 = -car.global_basis.z
-		var car_dir_2d := Vector2(car_dir.x, car_dir.z)
-		player_rotation = -car_dir_2d.angle() + (PI/2.0)
-		character_body_3d.global_position = car.body.global_position
-		model.global_position = character_body_3d.global_position
-		character_body_3d.move_and_slide()
+		pass
 	else:
 		if not character_body_3d.is_on_floor():
 			character_body_3d.velocity += character_body_3d.get_gravity() * delta
@@ -366,16 +357,16 @@ func _on_window_window_input(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			rot_h -= event.relative.x * SENS
 			rot_v -= event.relative.y * SENS
-		elif event is InputEventKey:
-			if event.physical_keycode == KEY_E:
-				if car:
-					if event.pressed:
-						car.player_in_car = not car.player_in_car
-						collision_shape_3d.disabled = car.player_in_car
-						if car.player_in_car:
-							spring_arm_3d.spring_length = 5.0
-						else:
-							spring_arm_3d.spring_length = 2.5
+		#elif event is InputEventKey:
+			#if event.physical_keycode == KEY_E:
+				#if car:
+					#if event.pressed:
+						#car.player_in_car = not car.player_in_car
+						#collision_shape_3d.disabled = car.player_in_car
+						#if car.player_in_car:
+							#spring_arm_3d.spring_length = 5.0
+						#else:
+							#spring_arm_3d.spring_length = 2.5
 
 
 func _on_timer_5s_timeout() -> void:
@@ -429,12 +420,14 @@ func _on_window_player_mouse_exited() -> void:
 
 
 func _on_thing_detector_area_entered(area: Area3D) -> void:
-	if area.is_in_group("car_area"):
-		var car_path: NodePath = area.get_meta("relevant_thing")
-		car = area.get_node(car_path)
+	pass
+	#if area.is_in_group("car_area"):
+		#var car_path: NodePath = area.get_meta("relevant_thing")
+		#car = area.get_node(car_path)
 
 
 func _on_thing_detector_area_exited(area: Area3D) -> void:
-	if area.is_in_group("car_area"):
-		if not is_driving():
-			car = null
+	pass
+	#if area.is_in_group("car_area"):
+		#if not is_driving():
+			#car = null

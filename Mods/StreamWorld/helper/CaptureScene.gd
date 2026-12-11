@@ -3,6 +3,7 @@ class_name CaptureScene
 
 
 const MAX_VIEWER_WINDOWS: int = 20
+const SCREEN_MATERIAL = preload("uid://c40kry2ffpr8e")
 
 
 signal screen_interacted(packet: Dictionary, virtual_screen_pos: Vector2, eraser: bool)
@@ -22,7 +23,7 @@ signal save_drawing
 
 
 var capture := true
-var capture_material: StandardMaterial3D
+var capture_material: StandardMaterial3D = SCREEN_MATERIAL
 var brb := false:
 	set(value):
 		if brb != value:
@@ -55,7 +56,7 @@ var last_screen_tex: Texture2D
 
 
 @onready var eraser_cursor: Node3D = $WholeMonitor/EraserCursor
-@onready var x_11_display_capture: X11DisplayCapture = $X11DisplayCapture
+#@onready var x_11_display_capture: X11DisplayCapture = $X11DisplayCapture
 @onready var mesh_instance_3d: MeshInstance3D = $WholeMonitor/MeshInstance3D
 @onready var mouse: AnimatableBody3D = $WholeMonitor/MeshInstance3D/Mouse
 @onready var cursor: RigidBody3D = $Cursor
@@ -69,23 +70,7 @@ var last_screen_tex: Texture2D
 
 
 func _ready() -> void:
-	x_11_display_capture.texture_changed.connect(_texture_changed)
-	x_11_display_capture.set_index(0)
-	#var pipe := OS.execute_with_pipe("bash", ["-c", "cat /var/log/Xorg.0.log"], false)
-	#stupid_pipe = pipe.stderr
-	#pipe_pid = pipe.pid
-
-
-func _texture_changed(texture: Texture2D) -> void:
-	last_screen_tex = texture
-	var mat = StandardMaterial3D.new()
-	mat.albedo_texture = texture
-	mat.emission_texture = texture
-	mat.emission_enabled = true
-	mat.emission = Color(0.2, 0.2, 0.2, 1.0)
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mesh_instance_3d.material_overlay = mat
-	capture_material = mat
+	pass
 
 
 func mouse_to_world(mouse_pos: Vector2i) -> Vector3:
@@ -98,13 +83,6 @@ func mouse_to_world(mouse_pos: Vector2i) -> Vector3:
 
 
 func _process(delta: float) -> void:
-	# 30fps hack
-	if capture:
-		x_11_display_capture.process_mode = Node.PROCESS_MODE_ALWAYS
-	else:
-		x_11_display_capture.process_mode = Node.PROCESS_MODE_DISABLED
-	capture = !capture
-	
 	var mousepos: Vector2i = DisplayServer.mouse_get_position() - DisplayServer.screen_get_position(0)
 	var mousepos_scaled: Vector2 = Vector2(mousepos) / Vector2(DisplayServer.screen_get_size(0))
 	
